@@ -1,6 +1,6 @@
 const { Schema, model } = require('mongoose');
- 
-// This is the model you will be modifying
+
+//schema
 const noteSchema = new Schema({
   title: {
     type: String,
@@ -15,8 +15,14 @@ const noteSchema = new Schema({
     type: Date,
     default: Date.now,
   },
-});
- 
+  user: {
+    type: Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+  }
+  
+  });
+
 const Note = model('Note', noteSchema);
- 
+
 module.exports = Note;
