@@ -34,7 +34,9 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   try {
     const note = await Note.findById(req.params.id);
-    if (!note) return res.status(404).json({ message: 'No note found!' });
+    if (!note) {
+      return res.status(404).json({ message: 'No note found!' });
+    }
 
     if (note.user.toString() !== req.user._id) {
       return res.status(403).json({ message: 'User is not allowed.' });
@@ -51,8 +53,10 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
   try {
     const note = await Note.findById(req.params.id);
-    if (!note) return res.status(404).json({ message: 'No note found with this id.' });
-
+    if (!note) {
+      return res.status(404).json({ message: 'No note found with this id.' });
+    }
+    
     if (note.user.toString() !== req.user._id) {
       return res.status(403).json({ message: 'User is not allowed.' });
     }

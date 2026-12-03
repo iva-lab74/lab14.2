@@ -19,9 +19,9 @@ const noteSchema = new Schema({
     type: Schema.Types.ObjectId,
     ref: 'User',
     required: true,
-  }
-  
-  });
+  },
+
+});
 
 const Note = model('Note', noteSchema);
 
