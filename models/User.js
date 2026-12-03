@@ -19,11 +19,7 @@ const userSchema = new Schema({
     required: true,
     minlength: 5,
   },
-  user: {
-  type: Schema.Types.ObjectId,
-  ref: 'User',
-  required: true,
-},
+  
 });
  
 // hash user password
